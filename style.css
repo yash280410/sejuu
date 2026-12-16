@@ -1,0 +1,2179 @@
+
+/* =====================================================
+   A LITTLE BIRTHDAY SURPRISE
+   Main stylesheet
+   ===================================================== */
+
+
+/* =====================================================
+   01. ROOT VARIABLES
+   ===================================================== */
+
+:root {
+    color-scheme: light;
+
+    --bg: #fffaf6;
+    --surface: rgba(255,255,255,.78);
+    --surface-solid: #fffdfb;
+
+    --ink: #332b36;
+    --muted: #827782;
+
+    --line: #eadfe3;
+
+    --accent: #b75f79;
+    --accent-dark: #88435d;
+    --accent-soft: #f7e5e9;
+
+    --peach: #f5d5c4;
+
+    --shadow:
+        0 24px 70px rgba(91,54,73,.10);
+
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "DM Sans", Arial, sans-serif;
+}
+
+
+/* =====================================================
+   02. DARK THEME
+   ===================================================== */
+
+:root[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    --bg: #19151d;
+
+    --surface: rgba(42,34,46,.86);
+    --surface-solid: #2a222e;
+
+    --ink: #f6edf3;
+    --muted: #b5a8b8;
+
+    --line: #493b4c;
+
+    --accent: #e49ab0;
+    --accent-dark: #f0b6c7;
+    --accent-soft: #49303e;
+
+    --peach: #795568;
+
+    --shadow:
+        0 24px 70px rgba(0,0,0,.24);
+}
+
+
+/* =====================================================
+   03. GLOBAL RESET
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    background: var(--bg);
+    color: var(--ink);
+
+    font-family: var(--sans);
+
+    transition:
+        background .35s ease,
+        color .35s ease;
+}
+
+button {
+    font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   04. BACKGROUND EFFECTS
+   ===================================================== */
+
+.ambient {
+    position: fixed;
+
+    z-index: -1;
+
+    border-radius: 50%;
+
+    filter: blur(2px);
+
+    pointer-events: none;
+}
+
+.ambient-one {
+    width: 440px;
+    height: 440px;
+
+    top: -230px;
+    right: -120px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(246,207,211,.45),
+            transparent 68%
+        );
+}
+
+.ambient-two {
+    width: 500px;
+    height: 500px;
+
+    bottom: -300px;
+    left: -180px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(232,213,244,.38),
+            transparent 70%
+        );
+}
+
+#confettiCanvas {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 20;
+}
+
+
+/* =====================================================
+   05. HEADER
+   ===================================================== */
+
+.topbar {
+
+    height: 82px;
+
+    max-width: 1280px;
+
+    margin: auto;
+
+    padding: 0 6.5%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+
+    display: flex;
+
+    gap: 10px;
+
+    align-items: center;
+
+    color: var(--ink);
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    letter-spacing: .16em;
+
+    font-weight: 700;
+}
+
+.brand-mark {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 27px;
+    height: 27px;
+
+    border: 1px solid var(--line);
+
+    border-radius: 50%;
+
+    color: var(--accent);
+
+    font-size: 16px;
+}
+
+.top-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+}
+
+.chapter-count {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    letter-spacing: .15em;
+
+    font-weight: 700;
+}
+
+.icon-button {
+
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+
+    place-items: center;
+
+    border: 1px solid var(--line);
+
+    background: var(--surface);
+
+    color: var(--ink);
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    transition:
+        transform .2s,
+        border-color .2s;
+}
+
+.icon-button:hover {
+
+    transform: rotate(-8deg);
+
+    border-color: var(--accent);
+}
+
+
+/* =====================================================
+   06. MAIN LAYOUT
+   ===================================================== */
+
+.site-shell {
+
+    max-width: 1280px;
+
+    min-height: calc(100vh - 140px);
+
+    margin: auto;
+
+    padding: 42px 6.5% 30px;
+
+    display: grid;
+
+    grid-template-columns: 48px minmax(0, 1fr);
+
+    gap: 42px;
+}
+
+.content-wrap {
+
+    min-width: 0;
+
+    max-width: 980px;
+
+    width: 100%;
+
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   07. SIDE NAVIGATION
+   ===================================================== */
+
+.side-rail {
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    padding-top: 12px;
+}
+
+.rail-line {
+
+    position: absolute;
+
+    top: 21px;
+    bottom: 80px;
+
+    width: 1px;
+
+    background: var(--line);
+}
+
+.rail-dots {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 35px;
+
+    align-items: center;
+}
+
+.rail-dot {
+
+    width: 9px;
+    height: 9px;
+
+    padding: 0;
+
+    border: 1px solid var(--muted);
+
+    background: var(--bg);
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s,
+        background .25s,
+        border-color .25s;
+}
+
+.rail-dot.active {
+
+    transform: scale(1.55);
+
+    background: var(--accent);
+
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 0 5px var(--accent-soft);
+}
+
+
+/* =====================================================
+   08. CHAPTER TRANSITIONS
+   ===================================================== */
+
+.chapter {
+
+    min-height: 650px;
+
+    padding: 24px 0 20px;
+
+    animation:
+        chapterIn .55s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.chapter[hidden] {
+    display: none !important;
+}
+
+@keyframes chapterIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =====================================================
+   09. TYPOGRAPHY
+   ===================================================== */
+
+.eyebrow {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: .17em;
+
+    text-transform: uppercase;
+}
+
+.eyebrow-line {
+
+    width: 30px;
+    height: 1px;
+
+    background: var(--accent);
+}
+
+.script-note {
+
+    margin: 0 0 14px;
+
+    color: var(--accent);
+
+    font-family: var(--serif);
+
+    font-size: 22px;
+
+    font-style: italic;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2 {
+
+    margin-bottom: 22px;
+
+    font-family: var(--serif);
+
+    font-weight: 500;
+
+    letter-spacing: -.045em;
+
+    line-height: 1.08;
+}
+
+h1 {
+    font-size: clamp(46px, 6.4vw, 82px);
+}
+
+h2 {
+    font-size: clamp(42px, 5.5vw, 66px);
+}
+
+h1 em,
+h2 em {
+
+    color: var(--accent);
+
+    font-weight: 500;
+}
+
+.lead {
+
+    max-width: 490px;
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   10. BUTTONS
+   ===================================================== */
+
+.primary-button,
+.secondary-button,
+.nav-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 22px;
+
+    border: 0;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s,
+        background .2s,
+        box-shadow .2s;
+}
+
+.primary-button {
+
+    margin-top: 20px;
+
+    padding: 16px 22px;
+
+    border-radius: 3px;
+
+    background: var(--accent);
+
+    color: #fff;
+
+    font-size: 12px;
+
+    letter-spacing: .04em;
+
+    box-shadow:
+        0 10px 25px rgba(183,95,121,.2);
+}
+
+.primary-button:hover {
+
+    transform: translateY(-3px);
+
+    background: var(--accent-dark);
+
+    box-shadow:
+        0 14px 30px rgba(183,95,121,.25);
+}
+
+.primary-button span {
+    font-size: 18px;
+}
+
+.micro-note {
+
+    margin: 17px 0 0;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    letter-spacing: .04em;
+}
+
+.secondary-button {
+
+    padding: 12px 15px;
+
+    border: 1px solid var(--line);
+
+    background: var(--surface);
+
+    color: var(--ink);
+
+    font-size: 11px;
+
+    letter-spacing: .02em;
+
+    border-radius: 2px;
+}
+
+.secondary-button:hover {
+
+    border-color: var(--accent);
+
+    color: var(--accent);
+
+    transform: translateY(-2px);
+}
+
+.secondary-button span {
+
+    color: var(--accent);
+
+    font-size: 16px;
+}
+
+.text-button {
+
+    display: block;
+
+    margin: 15px auto 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    cursor: pointer;
+
+    font-size: 11px;
+}
+
+.text-button:hover {
+    color: var(--accent);
+}
+
+
+/* =====================================================
+   11. WELCOME CHAPTER
+   ===================================================== */
+
+.hero-grid {
+
+    display: grid;
+
+    grid-template-columns: 1.1fr .9fr;
+
+    align-items: center;
+
+    gap: 35px;
+
+    min-height: 510px;
+}
+
+.hero-art {
+
+    min-height: 410px;
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    isolation: isolate;
+}
+
+.orbit {
+
+    position: absolute;
+
+    border: 1px solid var(--line);
+
+    border-radius: 50%;
+}
+
+.orbit-a {
+
+    width: 340px;
+    height: 340px;
+}
+
+.orbit-b {
+
+    width: 265px;
+    height: 265px;
+
+    border-style: dashed;
+
+    opacity: .8;
+}
+
+.spark {
+
+    position: absolute;
+
+    color: var(--accent);
+
+    font-size: 24px;
+}
+
+.spark-a {
+    top: 54px;
+    right: 80px;
+}
+
+.spark-b {
+    bottom: 90px;
+    left: 48px;
+    font-size: 30px;
+}
+
+.spark-c {
+    top: 115px;
+    left: 70px;
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   12. BIRTHDAY CAKE
+   ===================================================== */
+
+.cake-scene {
+
+    position: relative;
+
+    width: 230px;
+    height: 205px;
+
+    margin-top: 55px;
+
+    animation: cakeFloat 4s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+
+.cake-body {
+
+    position: absolute;
+
+    left: 25px;
+    bottom: 32px;
+
+    width: 180px;
+    height: 100px;
+
+    border-radius: 12px 12px 22px 22px;
+
+    background:
+        linear-gradient(135deg,#f0b7b4,#d98c9e);
+
+    box-shadow:
+        inset -12px -4px 0 rgba(150,70,95,.10),
+        0 22px 35px rgba(132,76,98,.15);
+}
+
+.cake-top {
+
+    position: absolute;
+
+    z-index: 2;
+
+    left: 25px;
+    bottom: 112px;
+
+    width: 180px;
+    height: 37px;
+
+    border-radius: 50%;
+
+    background: #fff0e7;
+
+    border: 1px solid #e7b8b7;
+}
+
+.icing {
+
+    position: absolute;
+
+    z-index: 3;
+
+    top: 10px;
+
+    width: 22px;
+    height: 25px;
+
+    background: #fff0e7;
+
+    border-radius: 0 0 14px 14px;
+}
+
+.icing-one {
+    left: 36px;
+    height: 29px;
+}
+
+.icing-two {
+    left: 91px;
+    height: 20px;
+}
+
+.icing-three {
+    right: 28px;
+    height: 32px;
+}
+
+.cake-plate {
+
+    position: absolute;
+
+    bottom: 17px;
+    left: 8px;
+
+    width: 214px;
+    height: 22px;
+
+    border-radius: 50%;
+
+    background: #e9d6d9;
+
+    box-shadow: 0 8px 0 #d7c1c8;
+}
+
+.candle {
+
+    position: absolute;
+
+    z-index: 4;
+
+    left: 109px;
+    bottom: 145px;
+
+    width: 12px;
+    height: 45px;
+
+    border-radius: 3px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            #fff 0 5px,
+            #c57b91 5px 9px
+        );
+}
+
+.candle i {
+
+    position: absolute;
+
+    width: 12px;
+    height: 17px;
+
+    top: -19px;
+    left: 0;
+
+    background: #f4ad62;
+
+    border-radius: 80% 0 80% 80%;
+
+    transform: rotate(-45deg);
+
+    box-shadow: 0 0 22px #f4ad62;
+
+    animation: flame 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes flame {
+
+    from {
+        transform: rotate(-45deg) scale(1);
+    }
+
+    to {
+        transform: rotate(-38deg) scale(1.12);
+    }
+
+}
+
+.art-caption {
+
+    position: absolute;
+
+    bottom: 16px;
+
+    color: var(--muted);
+
+    font-family: var(--serif);
+
+    font-style: italic;
+
+    font-size: 16px;
+}
+
+
+/* =====================================================
+   13. BOTTOM NOTE
+   ===================================================== */
+
+.bottom-note {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+    letter-spacing: .16em;
+}
+
+.bottom-note > span:first-child {
+
+    color: var(--accent);
+
+    font-weight: 700;
+}
+
+.note-rule {
+
+    width: 42px;
+    height: 1px;
+
+    background: var(--line);
+}
+
+
+/* =====================================================
+   14. CHAPTER HEADINGS
+   ===================================================== */
+
+.chapter-heading {
+    margin: 58px 0 32px;
+}
+
+.chapter-heading .script-note {
+    margin-bottom: 12px;
+}
+
+.section-intro {
+
+    max-width: 600px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   15. BIRTHDAY WISH CARD
+   ===================================================== */
+
+.paper-card {
+
+    position: relative;
+
+    max-width: 720px;
+
+    padding: 42px 50px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--line);
+
+    box-shadow: var(--shadow);
+}
+
+.wish-card {
+
+    margin-left: 8%;
+
+    transform: rotate(-1deg);
+}
+
+.card-stamp {
+
+    position: absolute;
+
+    top: 25px;
+    right: 30px;
+
+    color: var(--accent);
+
+    font-size: 28px;
+}
+
+.large-copy {
+
+    max-width: 570px;
+
+    font-family: var(--serif);
+
+    font-size: clamp(23px, 3vw, 31px);
+
+    line-height: 1.55;
+}
+
+.wish-card p:not(.large-copy) {
+
+    max-width: 570px;
+
+    color: var(--muted);
+
+    line-height: 1.9;
+
+    font-size: 14px;
+}
+
+.signature {
+
+    margin-top: 28px;
+
+    color: var(--muted);
+
+    font-family: var(--serif);
+
+    font-style: italic;
+}
+
+.signature span {
+
+    color: var(--accent);
+
+    font-style: normal;
+}
+
+.action-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin: 30px 0 0 8%;
+}
+
+.tiny-label {
+
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+.copy-source {
+    display: none;
+}
+
+
+/* =====================================================
+   16. APOLOGY LETTER
+   ===================================================== */
+
+.letter-card {
+
+    max-width: 720px;
+
+    margin-left: 8%;
+
+    padding: 30px 42px 35px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--line);
+
+    box-shadow: var(--shadow);
+}
+
+.letter-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding-bottom: 17px;
+
+    margin-bottom: 22px;
+
+    border-bottom: 1px solid var(--line);
+
+    color: var(--accent);
+
+    font-size: 9px;
+
+    letter-spacing: .18em;
+
+    font-weight: 700;
+}
+
+.letter-card p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.95;
+}
+
+.letter-card p:first-of-type {
+
+    color: var(--ink);
+
+    font-family: var(--serif);
+
+    font-size: 19px;
+}
+
+.letter-sign {
+
+    margin-top: 25px;
+
+    color: var(--muted);
+
+    font-family: var(--serif);
+
+    font-style: italic;
+
+    line-height: 1.7;
+}
+
+.letter-sign strong {
+
+    color: var(--accent);
+
+    font-size: 22px;
+
+    font-style: normal;
+
+    font-weight: 500;
+}
+
+
+/* =====================================================
+   17. MEMORY CARDS
+   ===================================================== */
+
+.memory-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 16px;
+
+    margin: 35px 0 30px;
+}
+
+.memory-tile {
+
+    min-height: 225px;
+
+    padding: 23px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid var(--line);
+
+    transition: transform .3s ease;
+}
+
+.memory-tile:hover {
+    transform: translateY(-7px);
+}
+
+.tile-peach {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(245,213,196,.55),
+            var(--surface)
+        );
+}
+
+.tile-lilac {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(228,211,241,.55),
+            var(--surface)
+        );
+}
+
+.tile-blue {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(208,226,240,.6),
+            var(--surface)
+        );
+}
+
+.tile-number {
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+    letter-spacing: .15em;
+}
+
+.tile-icon {
+
+    margin: 24px 0 14px;
+
+    color: var(--accent);
+
+    font-size: 28px;
+}
+
+.memory-tile h3 {
+
+    margin-bottom: 8px;
+
+    font-family: var(--serif);
+
+    font-size: 21px;
+
+    font-weight: 500;
+}
+
+.memory-tile p {
+
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    line-height: 1.7;
+}
+
+.closing-line {
+
+    color: var(--accent-dark);
+
+    font-family: var(--serif);
+
+    font-size: 19px;
+
+    font-style: italic;
+}
+
+
+/* =====================================================
+   18. APPRECIATION CHAPTER
+   ===================================================== */
+
+.appreciation-layout {
+
+    max-width: 760px;
+
+    display: grid;
+
+    grid-template-columns: 90px 1fr;
+
+    align-items: start;
+
+    margin: 60px auto 55px;
+}
+
+.big-quote {
+
+    color: var(--accent);
+
+    font-family: var(--serif);
+
+    font-size: 120px;
+
+    line-height: .8;
+}
+
+.quote-text {
+
+    max-width: 650px;
+
+    font-family: var(--serif);
+
+    font-size: clamp(24px,3vw,34px);
+
+    line-height: 1.5;
+}
+
+.quote-sub {
+
+    max-width: 600px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.9;
+}
+
+.three-wishes {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 20px;
+
+    border-top: 1px solid var(--line);
+
+    padding-top: 23px;
+}
+
+.three-wishes div {
+
+    display: grid;
+
+    gap: 7px;
+}
+
+.three-wishes span {
+
+    color: var(--accent);
+
+    font-size: 9px;
+
+    letter-spacing: .14em;
+}
+
+.three-wishes strong {
+
+    font-family: var(--serif);
+
+    font-size: 18px;
+
+    font-weight: 500;
+}
+
+.three-wishes small {
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   19. POEM CHAPTER
+   ===================================================== */
+
+.poem-card {
+
+    position: relative;
+
+    max-width: 650px;
+
+    margin: 0 auto 26px;
+
+    padding: 35px 20px 25px;
+
+    text-align: center;
+
+    background: var(--surface);
+
+    border: 1px solid var(--line);
+
+    box-shadow: var(--shadow);
+}
+
+.poem-decoration {
+
+    color: var(--accent);
+
+    font-size: 25px;
+
+    margin-bottom: 20px;
+}
+
+.poem-card p {
+
+    margin-bottom: 19px;
+
+    font-family: var(--serif);
+
+    font-size: clamp(17px,2.3vw,22px);
+
+    line-height: 1.8;
+}
+
+.poem-footer {
+
+    padding-top: 15px;
+
+    border-top: 1px solid var(--line);
+
+    color: var(--muted);
+
+    font-family: var(--serif);
+
+    font-style: italic;
+
+    font-size: 13px;
+}
+
+.poem-footer span {
+
+    color: var(--accent);
+
+    margin-left: 7px;
+}
+
+.poem-card + .secondary-button {
+
+    display: flex;
+
+    margin: auto;
+}
+
+
+/* =====================================================
+   20. FINAL GIFT CHAPTER
+   ===================================================== */
+
+.centered {
+    text-align: center;
+}
+
+.centered .section-intro {
+    margin: 0 auto;
+}
+
+.gift-button {
+
+    position: relative;
+
+    display: block;
+
+    width: 170px;
+    height: 170px;
+
+    margin: 15px auto 20px;
+
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    transition: transform .25s;
+}
+
+.gift-button:hover {
+
+    transform:
+        translateY(-7px)
+        rotate(-2deg);
+}
+
+.gift-box {
+
+    position: absolute;
+
+    left: 30px;
+    bottom: 12px;
+
+    width: 110px;
+    height: 88px;
+
+    border-radius: 5px;
+
+    background: #d78da2;
+
+    box-shadow:
+        inset -12px -4px rgba(119,52,81,.12),
+        0 15px 25px rgba(128,67,91,.18);
+}
+
+.gift-lid {
+
+    position: absolute;
+
+    z-index: 2;
+
+    left: 23px;
+    bottom: 91px;
+
+    width: 124px;
+    height: 25px;
+
+    border-radius: 5px;
+
+    background: #edb7c3;
+
+    box-shadow:
+        0 5px 0 rgba(119,52,81,.10);
+
+    transition: transform .4s;
+}
+
+.gift-ribbon {
+
+    position: absolute;
+
+    z-index: 3;
+
+    left: 77px;
+    bottom: 12px;
+
+    width: 16px;
+    height: 104px;
+
+    background: #fff0d7;
+}
+
+.gift-bow {
+
+    position: absolute;
+
+    z-index: 4;
+
+    left: 70px;
+    bottom: 111px;
+
+    width: 30px;
+    height: 24px;
+
+    border: 7px solid #fff0d7;
+
+    border-radius: 80% 20% 80% 20%;
+
+    transform: rotate(35deg);
+}
+
+.gift-sparkle {
+
+    position: absolute;
+
+    color: var(--accent);
+
+    font-size: 22px;
+}
+
+.sparkle-left {
+    top: 25px;
+    left: 10px;
+}
+
+.sparkle-right {
+    top: 10px;
+    right: 8px;
+}
+
+.gift-button.opened .gift-lid {
+
+    transform:
+        translate(15px,-35px)
+        rotate(18deg);
+}
+
+.gift-button.opened .gift-bow {
+
+    transform:
+        translate(15px,-35px)
+        rotate(50deg);
+}
+
+.gift-message {
+
+    max-width: 470px;
+
+    margin: 10px auto 25px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background: var(--surface);
+
+    border: 1px solid var(--line);
+
+    animation: chapterIn .5s both;
+}
+
+.gift-message[hidden] {
+    display: none !important;
+}
+
+.gift-message-icon {
+
+    color: var(--accent);
+
+    font-size: 27px;
+}
+
+.gift-message h3 {
+
+    margin: 10px 0;
+
+    font-family: var(--serif);
+
+    font-size: 25px;
+
+    font-weight: 500;
+}
+
+.gift-message p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+.gift-message .gift-final {
+
+    margin-bottom: 0;
+
+    color: var(--accent-dark);
+
+    font-family: var(--serif);
+
+    font-size: 16px;
+
+    font-style: italic;
+}
+
+
+/* =====================================================
+   21. CHAPTER NAVIGATION
+   ===================================================== */
+
+.chapter-nav {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 22px 0 8px;
+
+    border-top: 1px solid var(--line);
+}
+
+.nav-button {
+
+    padding: 10px 0;
+
+    background: transparent;
+
+    color: var(--ink);
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+.nav-button span {
+
+    color: var(--accent);
+
+    font-size: 18px;
+}
+
+.nav-button:disabled {
+
+    opacity: .25;
+
+    cursor: not-allowed;
+}
+
+.nav-button:not(:disabled):hover {
+    color: var(--accent);
+}
+
+.chapter-menu-button {
+
+    padding: 9px 14px;
+
+    border: 1px solid var(--line);
+
+    background: var(--surface);
+
+    color: var(--muted);
+
+    cursor: pointer;
+
+    font-size: 10px;
+
+    letter-spacing: .04em;
+}
+
+.chapter-menu-button span {
+
+    margin-left: 12px;
+
+    color: var(--accent);
+}
+
+
+/* =====================================================
+   22. FOOTER
+   ===================================================== */
+
+.site-footer {
+
+    min-height: 58px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 13px;
+
+    border-top: 1px solid var(--line);
+
+    color: var(--muted);
+
+    font-size: 8px;
+
+    letter-spacing: .18em;
+}
+
+.footer-heart {
+
+    color: var(--accent);
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   23. CHAPTER POPUP
+   ===================================================== */
+
+.modal-backdrop {
+
+    position: fixed;
+
+    z-index: 30;
+
+    inset: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 20px;
+
+    background: rgba(26,18,28,.45);
+
+    backdrop-filter: blur(7px);
+}
+
+.modal-backdrop[hidden] {
+    display: none !important;
+}
+
+.chapter-modal {
+
+    width: min(100%,430px);
+
+    padding: 28px;
+
+    background: var(--surface-solid);
+
+    border: 1px solid var(--line);
+
+    box-shadow: var(--shadow);
+
+    animation: chapterIn .25s both;
+}
+
+.modal-heading {
+
+    display: flex;
+
+    align-items: start;
+
+    justify-content: space-between;
+}
+
+.modal-heading .script-note {
+
+    font-size: 17px;
+
+    margin-bottom: 5px;
+}
+
+.modal-heading h2 {
+
+    margin-bottom: 20px;
+
+    font-size: 34px;
+}
+
+.close-modal {
+    font-size: 23px;
+}
+
+.modal-list {
+    display: grid;
+}
+
+.modal-list button {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 13px 4px;
+
+    border: 0;
+
+    border-top: 1px solid var(--line);
+
+    background: transparent;
+
+    color: var(--ink);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    transition: padding .2s, color .2s;
+}
+
+.modal-list button:hover {
+
+    color: var(--accent);
+
+    padding-left: 9px;
+}
+
+.modal-list button span {
+
+    color: var(--accent);
+
+    font-size: 9px;
+
+    letter-spacing: .1em;
+}
+
+
+/* =====================================================
+   24. TOAST NOTIFICATION
+   ===================================================== */
+
+.toast {
+
+    position: fixed;
+
+    z-index: 40;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform: translate(-50%,15px);
+
+    padding: 11px 17px;
+
+    background: var(--ink);
+
+    color: var(--bg);
+
+    border-radius: 2px;
+
+    font-size: 11px;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity .25s,
+        transform .25s;
+}
+
+.toast.show {
+
+    opacity: 1;
+
+    transform: translate(-50%,0);
+}
+
+
+/* =====================================================
+   25. TABLET RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    .site-shell {
+        gap: 25px;
+    }
+
+    .hero-grid {
+        gap: 15px;
+    }
+
+    .orbit-a {
+        width: 290px;
+        height: 290px;
+    }
+
+    .orbit-b {
+        width: 225px;
+        height: 225px;
+    }
+
+}
+
+
+/* =====================================================
+   26. MOBILE RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 760px) {
+
+    .topbar {
+
+        height: 68px;
+
+        padding: 0 6%;
+    }
+
+    .site-shell {
+
+        display: block;
+
+        min-height: auto;
+
+        padding: 25px 6% 25px;
+    }
+
+    .side-rail {
+        display: none;
+    }
+
+    .chapter {
+
+        min-height: 620px;
+
+        padding-top: 20px;
+    }
+
+    .hero-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 0;
+
+        min-height: 0;
+    }
+
+    .hero-copy {
+        padding-top: 42px;
+    }
+
+    .hero-art {
+
+        min-height: 320px;
+
+        margin-top: 5px;
+    }
+
+    .orbit-a {
+
+        width: 280px;
+        height: 280px;
+    }
+
+    .orbit-b {
+
+        width: 220px;
+        height: 220px;
+    }
+
+    .cake-scene {
+        transform: scale(.84);
+    }
+
+    .art-caption {
+        bottom: 0;
+    }
+
+    .bottom-note {
+        margin-top: 22px;
+    }
+
+    .chapter-heading {
+        margin: 43px 0 25px;
+    }
+
+    .wish-card,
+    .letter-card {
+
+        margin-left: 0;
+
+        padding: 30px 25px;
+    }
+
+    .action-row {
+
+        margin-left: 0;
+
+        flex-wrap: wrap;
+    }
+
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-tile {
+        min-height: 175px;
+    }
+
+    .tile-icon {
+        margin: 14px 0 9px;
+    }
+
+    .appreciation-layout {
+
+        grid-template-columns: 48px 1fr;
+
+        margin: 45px 0;
+    }
+
+    .big-quote {
+        font-size: 75px;
+    }
+
+    .three-wishes {
+        gap: 12px;
+    }
+
+    .three-wishes strong {
+        font-size: 15px;
+    }
+
+    .three-wishes small {
+        line-height: 1.5;
+    }
+
+    .poem-card {
+        padding: 27px 12px 20px;
+    }
+
+    .chapter-nav {
+
+        position: sticky;
+
+        bottom: 0;
+
+        z-index: 5;
+
+        background: var(--bg);
+
+        background: color-mix(
+            in srgb,
+            var(--bg) 92%,
+            transparent
+        );
+
+        backdrop-filter: blur(12px);
+    }
+
+}
+
+
+/* =====================================================
+   27. SMALL MOBILE DEVICES
+   ===================================================== */
+
+@media (max-width: 420px) {
+
+    h1 {
+        font-size: 47px;
+    }
+
+    h2 {
+        font-size: 42px;
+    }
+
+    .brand {
+        font-size: 10px;
+    }
+
+    .top-actions {
+        gap: 12px;
+    }
+
+    .paper-card {
+        padding: 28px 21px;
+    }
+
+    .card-stamp {
+
+        top: 14px;
+
+        right: 17px;
+    }
+
+    .three-wishes {
+        grid-template-columns: 1fr;
+    }
+
+    .three-wishes div {
+
+        grid-template-columns: 28px 1fr;
+
+        align-items: center;
+    }
+
+    .three-wishes small {
+        grid-column: 2;
+    }
+
+    .site-footer {
+
+        font-size: 7px;
+
+        gap: 8px;
+    }
+
+    .chapter {
+        min-height: 600px;
+    }
+
+}
+
+
+/* =====================================================
+   28. ACCESSIBILITY
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: .01ms !important;
+    }
+
+}

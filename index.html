@@ -1,0 +1,972 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#fff7f1">
+    <meta name="description" content="A little birthday surprise made with care.">
+
+    <title>A Little Birthday Surprise | Sejal</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Main JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Background decorations -->
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="topbar">
+
+        <a href="#" class="brand" id="homeButton">
+            <span class="brand-mark">✦</span>
+            <span>LITTLE MOMENTS</span>
+        </a>
+
+        <div class="top-actions">
+
+            <span class="chapter-count" id="chapterCount">
+                01 / 07
+            </span>
+
+            <button
+                class="icon-button"
+                id="themeToggle"
+                type="button"
+                aria-label="Switch theme"
+            >
+                <span id="themeIcon">☾</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         MAIN WEBSITE
+    ====================================== -->
+
+    <main class="site-shell">
+
+
+        <!-- SIDE PROGRESS NAVIGATION -->
+
+        <aside class="side-rail">
+
+            <div class="rail-line"></div>
+
+            <div class="rail-dots" id="railDots">
+
+                <button class="rail-dot active" data-go="0" aria-label="Welcome"></button>
+
+                <button class="rail-dot" data-go="1" aria-label="Birthday wish"></button>
+
+                <button class="rail-dot" data-go="2" aria-label="Apology"></button>
+
+                <button class="rail-dot" data-go="3" aria-label="Memories"></button>
+
+                <button class="rail-dot" data-go="4" aria-label="Appreciation"></button>
+
+                <button class="rail-dot" data-go="5" aria-label="Poem"></button>
+
+                <button class="rail-dot" data-go="6" aria-label="Gift"></button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENT AREA -->
+
+        <section class="content-wrap">
+
+
+            <!-- =================================
+                 CHAPTER 01 : WELCOME
+            ================================== -->
+
+            <section class="chapter active" data-chapter="0">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    A SMALL SURPRISE, MADE WITH CARE
+                </div>
+
+
+                <div class="hero-grid">
+
+                    <div class="hero-copy">
+
+                        <p class="script-note">
+                            For Sejal
+                        </p>
+
+                        <h1>
+                            A little page.
+                            <br>
+                            <em>A lot of good wishes.</em>
+                        </h1>
+
+                        <p class="lead">
+                            Some moments deserve their own tiny corner
+                            of the internet.
+
+                            This one is for your birthday, with a few
+                            words, a poem, and a little colour.
+                        </p>
+
+                        <button
+                            class="primary-button"
+                            data-next
+                            type="button"
+                        >
+                            Open your surprise
+                            <span>↗</span>
+                        </button>
+
+                        <p class="micro-note">
+                            Made with care, just for this special day.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Birthday cake illustration -->
+
+                    <div class="hero-art">
+
+                        <div class="orbit orbit-a"></div>
+                        <div class="orbit orbit-b"></div>
+
+                        <div class="spark spark-a">✦</div>
+                        <div class="spark spark-b">✧</div>
+                        <div class="spark spark-c">✦</div>
+
+                        <div class="cake-scene">
+
+                            <div class="candle">
+                                <i></i>
+                            </div>
+
+                            <div class="cake-top"></div>
+
+                            <div class="cake-body">
+
+                                <span class="icing icing-one"></span>
+                                <span class="icing icing-two"></span>
+                                <span class="icing icing-three"></span>
+
+                            </div>
+
+                            <div class="cake-plate"></div>
+
+                        </div>
+
+                        <span class="art-caption">
+                            make a wish
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="bottom-note">
+
+                    <span>01</span>
+
+                    <span class="note-rule"></span>
+
+                    <span>SCROLL THROUGH THE CHAPTERS</span>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 CHAPTER 02 : BIRTHDAY WISH
+            ================================== -->
+
+            <section class="chapter" data-chapter="1" hidden>
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    CHAPTER ONE · THE BIRTHDAY WISH
+                </div>
+
+
+                <div class="chapter-heading">
+
+                    <p class="script-note">
+                        Today is yours
+                    </p>
+
+                    <h2>
+                        Happy Birthday,
+                        <br>
+                        <em>Sejal!</em>
+                    </h2>
+
+                </div>
+
+
+                <div class="wish-card paper-card">
+
+                    <div class="card-stamp">✿</div>
+
+                    <p class="large-copy">
+                        I hope this new year brings you peaceful days,
+                        genuine smiles, good health, and plenty of
+                        reasons to feel proud of yourself.
+                    </p>
+
+                    <p>
+                        May the little things go right, the big dreams
+                        move closer, and the people around you make
+                        life kinder and brighter.
+                    </p>
+
+                    <div class="signature">
+                        With warm wishes
+                        <span>♡</span>
+                    </div>
+
+                </div>
+
+
+                <div class="action-row">
+
+                    <button
+                        class="secondary-button copy-button"
+                        data-copy="birthdayText"
+                        type="button"
+                    >
+                        Copy birthday wish
+                        <span>⧉</span>
+                    </button>
+
+                    <span class="tiny-label">
+                        A wish you can keep
+                    </span>
+
+                </div>
+
+
+                <div id="birthdayText" class="copy-source" hidden>
+                    Happy Birthday, Sejal!
+
+                    I hope this new year brings you peaceful days,
+                    genuine smiles, good health, and plenty of
+                    reasons to feel proud of yourself.
+
+                    May the little things go right, the big dreams
+                    move closer, and the people around you make
+                    life kinder and brighter.
+
+                    With warm wishes!
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 CHAPTER 03 : APOLOGY
+            ================================== -->
+
+            <section class="chapter" data-chapter="2" hidden>
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    CHAPTER TWO · A SINCERE NOTE
+                </div>
+
+
+                <div class="chapter-heading">
+
+                    <p class="script-note">
+                        One thing I wanted to say
+                    </p>
+
+                    <h2>
+                        A small apology,
+                        <br>
+                        <em>from the heart.</em>
+                    </h2>
+
+                </div>
+
+
+                <article class="letter-card">
+
+                    <div class="letter-top">
+
+                        <span>JUST A NOTE</span>
+
+                        <span>✧</span>
+
+                    </div>
+
+
+                    <p>
+                        Sejal, I also wanted to say sorry for the
+                        misunderstanding and for the way I handled
+                        things.
+
+                        I should have asked calmly instead of
+                        making assumptions.
+                    </p>
+
+
+                    <p>
+                        I didn't mean to make things awkward or
+                        disturb your peace.
+
+                        I understand that you have your own
+                        priorities, especially your studies,
+                        and I respect that.
+                    </p>
+
+
+                    <p>
+                        There's no pressure to reply or explain
+                        anything.
+
+                        I simply wanted to acknowledge my mistake
+                        and wish you well.
+                    </p>
+
+
+                    <div class="letter-sign">
+
+                        Take care,
+
+                        <br>
+
+                        <strong>Yash</strong>
+
+                    </div>
+
+                </article>
+
+
+                <div class="action-row">
+
+                    <button
+                        class="secondary-button copy-button"
+                        data-copy="apologyText"
+                        type="button"
+                    >
+                        Copy this note
+                        <span>⧉</span>
+                    </button>
+
+                    <span class="tiny-label">
+                        No reply needed
+                    </span>
+
+                </div>
+
+
+                <div id="apologyText" class="copy-source" hidden>
+                    Sejal,
+
+                    I also wanted to say sorry for the
+                    misunderstanding and for the way I handled
+                    things. I should have asked calmly instead
+                    of making assumptions.
+
+                    I didn't mean to make things awkward or
+                    disturb your peace. I understand that you
+                    have your own priorities, especially your
+                    studies, and I respect that.
+
+                    There's no pressure to reply or explain
+                    anything. I simply wanted to acknowledge
+                    my mistake and wish you well.
+
+                    Take care,
+                    Yash.
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 CHAPTER 04 : MEMORIES
+            ================================== -->
+
+            <section class="chapter" data-chapter="3" hidden>
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    CHAPTER THREE · LITTLE MOMENTS
+                </div>
+
+
+                <div class="chapter-heading">
+
+                    <p class="script-note">
+                        The simple things
+                    </p>
+
+                    <h2>
+                        Some moments
+                        <br>
+                        <em>stay with us.</em>
+                    </h2>
+
+                </div>
+
+
+                <p class="section-intro">
+                    Not every memory needs a grand story.
+                    Sometimes it's the ordinary moments that
+                    make a day feel special.
+                </p>
+
+
+                <div class="memory-grid">
+
+
+                    <article class="memory-tile tile-peach">
+
+                        <span class="tile-number">01</span>
+
+                        <div class="tile-icon">☼</div>
+
+                        <h3>Small laughs</h3>
+
+                        <p>
+                            The unexpected jokes that make
+                            an ordinary day lighter.
+                        </p>
+
+                    </article>
+
+
+                    <article class="memory-tile tile-lilac">
+
+                        <span class="tile-number">02</span>
+
+                        <div class="tile-icon">✿</div>
+
+                        <h3>Kind moments</h3>
+
+                        <p>
+                            A little kindness can stay in
+                            someone's mind for a long time.
+                        </p>
+
+                    </article>
+
+
+                    <article class="memory-tile tile-blue">
+
+                        <span class="tile-number">03</span>
+
+                        <div class="tile-icon">✧</div>
+
+                        <h3>New beginnings</h3>
+
+                        <p>
+                            Every new chapter brings another
+                            chance to learn and grow.
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+
+                <p class="closing-line">
+                    Keep the good memories. Learn from the
+                    difficult ones. Keep moving forward.
+                </p>
+
+            </section>
+
+
+
+            <!-- =================================
+                 CHAPTER 05 : APPRECIATION
+            ================================== -->
+
+            <section class="chapter" data-chapter="4" hidden>
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    CHAPTER FOUR · A LITTLE APPRECIATION
+                </div>
+
+
+                <div class="chapter-heading">
+
+                    <p class="script-note">
+                        A reminder
+                    </p>
+
+                    <h2>
+                        Keep being
+                        <br>
+                        <em>your own kind of brilliant.</em>
+                    </h2>
+
+                </div>
+
+
+                <div class="appreciation-layout">
+
+                    <div class="big-quote">
+                        “
+                    </div>
+
+                    <div>
+
+                        <p class="quote-text">
+                            You don't have to have everything
+                            figured out.
+
+                            Keep learning, keep trying, and
+                            give yourself credit for how far
+                            you've come.
+                        </p>
+
+                        <p class="quote-sub">
+                            May you find confidence in your efforts,
+                            calm in the busy days, and happiness
+                            in the things that matter most to you.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="three-wishes">
+
+
+                    <div>
+
+                        <span>01</span>
+
+                        <strong>Confidence</strong>
+
+                        <small>
+                            To trust your own journey.
+                        </small>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>02</span>
+
+                        <strong>Good people</strong>
+
+                        <small>
+                            To make the journey kinder.
+                        </small>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>03</span>
+
+                        <strong>New chances</strong>
+
+                        <small>
+                            To discover what you can do.
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 CHAPTER 06 : POEM
+            ================================== -->
+
+            <section class="chapter" data-chapter="5" hidden>
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    CHAPTER FIVE · A LITTLE POEM
+                </div>
+
+
+                <div class="chapter-heading">
+
+                    <p class="script-note">
+                        Written for the day
+                    </p>
+
+                    <h2>
+                        A brighter year,
+                        <br>
+                        <em>a page anew.</em>
+                    </h2>
+
+                </div>
+
+
+                <div class="poem-card">
+
+                    <div class="poem-decoration">
+                        ✧
+                    </div>
+
+
+                    <p>
+                        May morning bring a sky of blue,
+                        <br>
+                        And open doors to dreams come true.
+                    </p>
+
+
+                    <p>
+                        May laughter find you every day,
+                        <br>
+                        And worries slowly drift away.
+                    </p>
+
+
+                    <p>
+                        May courage help your hopes take flight,
+                        <br>
+                        And little joys make evenings bright.
+                    </p>
+
+
+                    <p>
+                        Wherever life's next pathways bend,
+                        <br>
+                        May good things meet you round each bend.
+                    </p>
+
+
+                    <div class="poem-footer">
+                        A birthday wish, in rhyming lines
+                        <span>✿</span>
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="secondary-button copy-button"
+                    data-copy="poemText"
+                    type="button"
+                >
+                    Copy the poem
+                    <span>⧉</span>
+                </button>
+
+
+                <div id="poemText" class="copy-source" hidden>
+                    May morning bring a sky of blue,
+                    And open doors to dreams come true.
+
+                    May laughter find you every day,
+                    And worries slowly drift away.
+
+                    May courage help your hopes take flight,
+                    And little joys make evenings bright.
+
+                    Wherever life's next pathways bend,
+                    May good things meet you round each bend.
+
+                    A birthday wish, in rhyming lines.
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 CHAPTER 07 : FINAL GIFT
+            ================================== -->
+
+            <section class="chapter final-chapter" data-chapter="6" hidden>
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    CHAPTER SIX · THE LITTLE GIFT
+                </div>
+
+
+                <div class="chapter-heading centered">
+
+                    <p class="script-note">
+                        One last thing
+                    </p>
+
+                    <h2>
+                        A tiny bit
+                        <br>
+                        <em>of birthday magic.</em>
+                    </h2>
+
+                    <p class="section-intro">
+                        There's one final surprise.
+                        Tap the gift when you're ready.
+                    </p>
+
+                </div>
+
+
+                <!-- Interactive gift -->
+
+                <button
+                    class="gift-button"
+                    id="giftButton"
+                    type="button"
+                    aria-label="Open the birthday gift"
+                >
+
+                    <span class="gift-bow"></span>
+
+                    <span class="gift-lid"></span>
+
+                    <span class="gift-box"></span>
+
+                    <span class="gift-ribbon"></span>
+
+                    <span class="gift-sparkle sparkle-left">✦</span>
+
+                    <span class="gift-sparkle sparkle-right">✧</span>
+
+                </button>
+
+
+                <!-- Gift message -->
+
+                <div class="gift-message" id="giftMessage" hidden>
+
+                    <div class="gift-message-icon">
+                        ✿
+                    </div>
+
+                    <h3>
+                        Here's to your next chapter!
+                    </h3>
+
+                    <p>
+                        May it be full of growth, good surprises,
+                        memorable days, and reasons to smile.
+                    </p>
+
+                    <p class="gift-final">
+                        Happy Birthday, Sejal.
+                        Take care and keep shining.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="text-button"
+                    id="restartButton"
+                    type="button"
+                >
+                    ↶ Start again
+                </button>
+
+            </section>
+
+
+
+            <!-- =================================
+                 BOTTOM NAVIGATION
+            ================================== -->
+
+            <nav class="chapter-nav" aria-label="Chapter navigation">
+
+                <button
+                    class="nav-button prev-button"
+                    id="prevButton"
+                    type="button"
+                    disabled
+                >
+                    <span>←</span>
+                    Previous
+                </button>
+
+
+                <button
+                    class="chapter-menu-button"
+                    id="chapterMenuButton"
+                    type="button"
+                >
+                    Chapters
+                    <span>⌄</span>
+                </button>
+
+
+                <button
+                    class="nav-button next-button"
+                    id="nextButton"
+                    type="button"
+                >
+                    Next
+                    <span>→</span>
+                </button>
+
+            </nav>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="site-footer">
+
+        <span>MADE WITH CARE</span>
+
+        <span class="footer-heart">♡</span>
+
+        <span>ONE PAGE, MANY GOOD WISHES</span>
+
+    </footer>
+
+
+
+    <!-- =====================================
+         CHAPTER POPUP MENU
+    ====================================== -->
+
+    <div class="modal-backdrop" id="chapterModal" hidden>
+
+        <div
+            class="chapter-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+        >
+
+            <div class="modal-heading">
+
+                <div>
+
+                    <p class="script-note">
+                        Find your place
+                    </p>
+
+                    <h2 id="modalTitle">
+                        Chapters
+                    </h2>
+
+                </div>
+
+
+                <button
+                    class="icon-button close-modal"
+                    id="closeModal"
+                    type="button"
+                    aria-label="Close chapters"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="modal-list">
+
+                <button data-modal-go="0">
+                    <span>01</span>
+                    A little surprise
+                </button>
+
+                <button data-modal-go="1">
+                    <span>02</span>
+                    The birthday wish
+                </button>
+
+                <button data-modal-go="2">
+                    <span>03</span>
+                    A sincere note
+                </button>
+
+                <button data-modal-go="3">
+                    <span>04</span>
+                    Little moments
+                </button>
+
+                <button data-modal-go="4">
+                    <span>05</span>
+                    A little appreciation
+                </button>
+
+                <button data-modal-go="5">
+                    <span>06</span>
+                    A little poem
+                </button>
+
+                <button data-modal-go="6">
+                    <span>07</span>
+                    The little gift
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         NOTIFICATION / TOAST
+    ====================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+</body>
+</html>
