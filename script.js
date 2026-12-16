@@ -365,7 +365,7 @@ function setTheme(theme) {
 
 function loadTheme() {
 
-    let savedTheme = "light";
+    let savedTheme = "dark";
 
     try {
 
