@@ -370,7 +370,7 @@ function loadTheme() {
     try {
 
         savedTheme =
-            localStorage.getItem("birthday-theme") || "light";
+            localStorage.getItem("birthday-theme") || "dark";
 
     } catch (error) {
 
